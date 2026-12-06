@@ -50,18 +50,26 @@ export function SiteFooter() {
 
   return (
     <footer
-      className="mt-auto border-t border-white/5"
+      className="relative mt-auto border-t border-white/5"
       style={{ background: "var(--footer-bg)", color: "var(--footer-fg)" }}
     >
+      {/* 顶部铜色发丝线:与整站品牌色呼应 */}
+      <div className="hairline-brand absolute inset-x-0 top-0 h-px" aria-hidden />
+
       {/* CTA strip */}
-      <div className="border-b border-white/8">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-5 px-6 py-10 md:flex-row md:items-center">
+      <div className="relative overflow-hidden border-b border-white/8">
+        <div
+          className="pointer-events-none absolute -right-40 -top-40 size-[520px] rounded-full opacity-[0.13] blur-[120px]"
+          style={{ background: "var(--footer-accent)" }}
+          aria-hidden
+        />
+        <div className="relative mx-auto flex max-w-7xl flex-col items-start justify-between gap-5 px-6 py-10 md:flex-row md:items-center">
           <div>
             <p className="eyebrow text-[11px]" style={{ color: "var(--footer-accent-strong)" }}>{t("rq.index")} {t("rq.eyebrow")}</p>
-            <h3 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            <h3 className="mt-2 text-xl font-bold tracking-tight text-white balance sm:text-2xl">
               {t("rq.title")}
             </h3>
-            <p className="mt-2 max-w-xl text-sm" style={{ color: "var(--footer-fg)" }}>
+            <p className="mt-2 max-w-xl text-sm pretty" style={{ color: "var(--footer-fg)" }}>
               {t("rq.desc")}
             </p>
           </div>
@@ -71,7 +79,7 @@ export function SiteFooter() {
             </BrandButton>
             <BrandButton
               size="lg"
-              variant="outline"
+              variant="inverse"
               onClick={() => navigate("contact")}
             >
               <MessageCircle className="size-4" /> {t("cta.whatsappChat")}
@@ -81,7 +89,7 @@ export function SiteFooter() {
       </div>
 
       {/* Main footer */}
-      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-2 lg:grid-cols-12">
+      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-12 md:grid-cols-2 lg:grid-cols-12">
         {/* Brand */}
         <div className="lg:col-span-4">
           <div className="flex items-center gap-3">

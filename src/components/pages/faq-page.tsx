@@ -10,7 +10,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { BrandButton } from "@/components/brand-button";
-import { Section, SectionHeading, Eyebrow, Reveal } from "@/components/section";
+import { Section, SectionHeading, Eyebrow, Reveal, PageHeader } from "@/components/section";
 import { useNav } from "@/lib/nav-store";
 import { useT } from "@/lib/i18n";
 import { faqs } from "@/lib/data";
@@ -41,50 +41,35 @@ export function FaqPage() {
   return (
     <>
       {/* Header */}
-      <section className="relative overflow-hidden border-b border-border bg-gradient-to-br from-brand-muted via-background to-secondary">
-        <div className="absolute inset-0 grid-bg text-steel opacity-[0.06]" />
-        <div className="pointer-events-none absolute -left-24 -top-24 size-80 rounded-full bg-brand/8 blur-3xl" />
-        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand to-transparent" />
-        <div className="relative mx-auto max-w-7xl px-6 py-10 sm:py-12">
-          <Reveal>
-            <div className="flex items-center gap-3">
-              <span className="font-mono text-[11px] text-brand tracking-widest">[ FAQ ]</span>
-              <span className="h-px w-8 bg-brand/50" />
-              <Eyebrow>{t("fp.eyebrow")}</Eyebrow>
+      <PageHeader
+        index="[ FAQ ]"
+        eyebrow={t("fp.eyebrow")}
+        title={
+          <>
+            {t("fp.titlePre")} <span className="text-brand">{t("fp.titleAccent")}</span>
+          </>
+        }
+        description={t("fp.desc")}
+      >
+        {/* Search */}
+        <Reveal delay={240}>
+          <div className="mt-8 max-w-xl">
+            <div className="relative">
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={t("fp.searchPlaceholder")}
+                className="h-12 w-full rounded-lg border border-border bg-card pl-10 pr-4 text-[14px] text-foreground placeholder:text-muted-foreground focus:border-brand/50 focus:outline-none focus:ring-2 focus:ring-brand/20"
+              />
             </div>
-          </Reveal>
-          <Reveal delay={80}>
-            <h1 className="mt-3 text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-              {t("fp.titlePre")}{" "}
-              <span className="text-brand">{t("fp.titleAccent")}</span>
-            </h1>
-          </Reveal>
-          <Reveal delay={160}>
-            <p className="mt-3.5 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">
-              {t("fp.desc")}
-            </p>
-          </Reveal>
-
-          {/* Search */}
-          <Reveal delay={240}>
-            <div className="mt-8 max-w-xl">
-              <div className="relative">
-                <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-                <input
-                  type="text"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder={t("fp.searchPlaceholder")}
-                  className="h-12 w-full rounded-lg border border-border bg-card pl-10 pr-4 text-[14px] text-foreground placeholder:text-muted-foreground focus:border-brand/50 focus:outline-none focus:ring-2 focus:ring-brand/20"
-                />
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
+          </div>
+        </Reveal>
+      </PageHeader>
 
       {/* FAQ list */}
-      <Section>
+      <Section className="!pt-8 lg:!pt-10">
         <div className="grid gap-10 lg:grid-cols-12">
           {/* Sidebar */}
           <aside className="lg:col-span-4">

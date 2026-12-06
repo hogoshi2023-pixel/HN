@@ -4,7 +4,7 @@ import * as React from "react";
 import Image from "next/image";
 import { ArrowRight, MapPin, Calendar, Ruler, Layers, ShieldCheck } from "lucide-react";
 import { BrandButton } from "@/components/brand-button";
-import { Section, SectionHeading, Eyebrow, Reveal } from "@/components/section";
+import { Section, SectionHeading, Eyebrow, Reveal, PageHeader } from "@/components/section";
 import { withBasePath } from "@/lib/images";
 import { useNav } from "@/lib/nav-store";
 import { useT } from "@/lib/i18n";
@@ -29,33 +29,19 @@ export function CasesPage() {
   return (
     <>
       {/* Header */}
-      <section className="relative overflow-hidden border-b border-border bg-gradient-to-br from-brand-muted via-background to-secondary">
-        <div className="absolute inset-0 grid-bg text-steel opacity-[0.06]" />
-        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand to-transparent" />
-        <div className="relative mx-auto max-w-7xl px-6 py-10 sm:py-12">
-          <Reveal>
-            <div className="flex items-center gap-3">
-              <span className="font-mono text-[11px] text-brand tracking-widest">{t("cases.index")}</span>
-              <span className="h-px w-8 bg-brand/50" />
-              <Eyebrow>{t("cp.eyebrow")}</Eyebrow>
-            </div>
-          </Reveal>
-          <Reveal delay={80}>
-            <h1 className="mt-3 text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-              {t("cp.titlePre")}{" "}
-              <span className="text-brand">{t("cp.titleAccent")}</span>
-            </h1>
-          </Reveal>
-          <Reveal delay={160}>
-            <p className="mt-3.5 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">
-              {t("cp.desc")}
-            </p>
-          </Reveal>
-        </div>
-      </section>
+      <PageHeader
+        index={t("cases.index")}
+        eyebrow={t("cp.eyebrow")}
+        title={
+          <>
+            {t("cp.titlePre")} <span className="text-brand">{t("cp.titleAccent")}</span>
+          </>
+        }
+        description={t("cp.desc")}
+      />
 
       {/* Case selector */}
-      <Section className="!py-10">
+      <Section className="!py-8 lg:!py-10">
         <div className="grid gap-4 sm:grid-cols-3">
           {cases.map((cc, i) => {
             const isActive = i === active;
@@ -85,7 +71,7 @@ export function CasesPage() {
                     </span>
                   </div>
                   <div className="absolute bottom-3 left-3 right-3">
-                    <div className="flex items-center gap-2 font-mono text-[10px] tracking-wider text-foreground/90">
+                    <div className="flex items-center gap-2 font-mono text-[10px] tracking-wider text-white/90">
                       <MapPin className="size-3 text-brand" /> {loc(cc.location)}
                       <span className="opacity-50">·</span>
                       <Calendar className="size-3 text-brand" /> {cc.year}
@@ -129,7 +115,7 @@ export function CasesPage() {
                   <Calendar className="size-3.5 text-brand" /> {c.year}
                 </span>
               </div>
-              <h2 className="mt-4 text-2xl font-bold leading-tight tracking-tight text-foreground sm:text-3xl">
+              <h2 className="mt-4 text-xl font-bold leading-tight tracking-tight text-foreground sm:text-2xl">
                 {loc(c.title)}
               </h2>
               <p className="mt-4 text-[14px] leading-relaxed text-muted-foreground">
@@ -181,7 +167,7 @@ export function CasesPage() {
               key={s.v}
               className="rounded-xl border border-border bg-background p-6 text-center"
             >
-              <div className="text-3xl font-bold tracking-tight text-brand sm:text-4xl">
+              <div className="text-2xl font-bold tracking-tight text-brand sm:text-3xl">
                 {s.v}
               </div>
               <div className="mt-2 text-[12px] text-muted-foreground">{loc(s.l)}</div>

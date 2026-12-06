@@ -4,7 +4,7 @@ import * as React from "react";
 import Image from "next/image";
 import { ArrowRight, ArrowLeft, Clock, Newspaper, ChevronRight, MessageCircle } from "lucide-react";
 import { BrandButton } from "@/components/brand-button";
-import { Section, SectionHeading, Eyebrow, Reveal } from "@/components/section";
+import { Section, SectionHeading, Eyebrow, Reveal, PageHeader } from "@/components/section";
 import { withBasePath } from "@/lib/images";
 import { useNav } from "@/lib/nav-store";
 import { useT, type Locale } from "@/lib/i18n";
@@ -75,7 +75,7 @@ export function NewsPage() {
       <>
         <section className="relative overflow-hidden border-b border-border bg-gradient-to-br from-brand-muted via-background to-secondary">
           <div className="absolute inset-0 grid-bg text-steel opacity-[0.06]" />
-          <div className="relative mx-auto max-w-3xl px-6 py-12 sm:py-16">
+          <div className="relative mx-auto max-w-3xl px-6 py-10 sm:py-12">
             <button
               onClick={() => setOpenIdx(null)}
               className="inline-flex items-center gap-1.5 text-[13px] font-medium text-brand transition-colors hover:text-brand/80"
@@ -90,7 +90,7 @@ export function NewsPage() {
                 {formatDate(n.date, locale)} · {loc(n.read)}
               </span>
             </div>
-            <h1 className="mt-4 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
+            <h1 className="mt-4 text-2xl font-bold leading-tight tracking-tight sm:text-3xl">
               {loc(n.title)}
             </h1>
             <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
@@ -114,7 +114,7 @@ export function NewsPage() {
               <ArticleBody body={loc(n.body)} />
             </div>
 
-            <div className="mt-12 flex flex-col items-start justify-between gap-4 rounded-xl border border-brand/20 bg-gradient-to-br from-brand-muted via-background to-secondary p-6 sm:flex-row sm:items-center">
+            <div className="mt-10 flex flex-col items-start justify-between gap-4 rounded-xl border border-brand/20 bg-gradient-to-br from-brand-muted via-background to-secondary p-6 sm:flex-row sm:items-center">
               <div>
                 <h3 className="text-[15px] font-bold text-foreground">{t("np.articleCtaTitle")}</h3>
                 <p className="mt-1 text-[13px] text-muted-foreground">{t("np.articleCtaDesc")}</p>
@@ -143,33 +143,19 @@ export function NewsPage() {
   return (
     <>
       {/* Header */}
-      <section className="relative overflow-hidden border-b border-border bg-gradient-to-br from-brand-muted via-background to-secondary">
-        <div className="absolute inset-0 grid-bg text-steel opacity-[0.06]" />
-        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand to-transparent" />
-        <div className="relative mx-auto max-w-7xl px-6 py-10 sm:py-12">
-          <Reveal>
-            <div className="flex items-center gap-3">
-              <span className="font-mono text-[11px] text-brand tracking-widest">[ NEWS ]</span>
-              <span className="h-px w-8 bg-brand/50" />
-              <Eyebrow>{t("np.eyebrow")}</Eyebrow>
-            </div>
-          </Reveal>
-          <Reveal delay={80}>
-            <h1 className="mt-3 text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-              {t("np.titlePre")}{" "}
-              <span className="text-brand">{t("np.titleAccent")}</span>
-            </h1>
-          </Reveal>
-          <Reveal delay={160}>
-            <p className="mt-3.5 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">
-              {t("np.desc")}
-            </p>
-          </Reveal>
-        </div>
-      </section>
+      <PageHeader
+        index="[ NEWS ]"
+        eyebrow={t("np.eyebrow")}
+        title={
+          <>
+            {t("np.titlePre")} <span className="text-brand">{t("np.titleAccent")}</span>
+          </>
+        }
+        description={t("np.desc")}
+      />
 
       {/* Category filter */}
-      <Section className="!py-8">
+      <Section className="!py-6 lg:!py-8">
         <div className="flex flex-wrap gap-2">
           {CATS.map((c) => {
             const label = c === "All" ? t("np.all") : t(`cat.${c}`);
@@ -217,20 +203,20 @@ export function NewsPage() {
                     <span className="rounded-full bg-brand px-3 py-1 font-mono text-[10px] font-bold tracking-widest text-brand-foreground">
                       {t("np.featured")}
                     </span>
-                    <span className="rounded-full border border-border bg-ink/60 px-3 py-1 font-mono text-[10px] tracking-widest text-foreground backdrop-blur">
+                    <span className="rounded-full border border-white/20 bg-ink/60 px-3 py-1 font-mono text-[10px] tracking-widest text-white backdrop-blur">
                       {t(`cat.${featured.category}`)}
                     </span>
                   </div>
                   <div>
                     <Newspaper className="size-10 text-brand" />
-                    <p className="mt-4 font-mono text-[11px] tracking-widest text-foreground/80">
+                    <p className="mt-4 font-mono text-[11px] tracking-widest text-white/80">
                       {formatDate(featured.date, locale)} · {loc(featured.read)}
                     </p>
                   </div>
                 </div>
               </div>
               <div className="p-8 lg:p-10">
-                <h2 className="text-2xl font-bold leading-tight tracking-tight text-foreground sm:text-3xl">
+                <h2 className="text-xl font-bold leading-tight tracking-tight text-foreground sm:text-2xl">
                   {loc(featured.title)}
                 </h2>
                 <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
@@ -275,7 +261,7 @@ export function NewsPage() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-card/90 via-transparent to-transparent" />
                     <div className="absolute left-3 top-3">
-                      <span className="rounded-full bg-ink/70 px-2.5 py-0.5 font-mono text-[10px] tracking-widest text-foreground backdrop-blur">
+                      <span className="rounded-full bg-ink/70 px-2.5 py-0.5 font-mono text-[10px] tracking-widest text-white backdrop-blur">
                         {t(`cat.${n.category}`)}
                       </span>
                     </div>

@@ -1,17 +1,32 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Inter, Inter_Tight, JetBrains_Mono, Noto_Sans_Arabic } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 
 const inter = Inter({
   variable: "--font-inter",
-  subsets: ["latin"],
+  subsets: ["latin", "vietnamese"],
+  display: "swap",
+});
+
+/** 标题字体:与 Inter 同源但更紧致,大字号下更有工业感 */
+const interTight = Inter_Tight({
+  variable: "--font-inter-tight",
+  subsets: ["latin", "vietnamese"],
+  weight: ["600", "700"],
   display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains",
-  subsets: ["latin"],
+  subsets: ["latin", "vietnamese"],
+  display: "swap",
+});
+
+/** 阿语页面此前回退到系统字体,这里给一份统一的 Noto Sans Arabic */
+const notoArabic = Noto_Sans_Arabic({
+  variable: "--font-noto-arabic",
+  subsets: ["arabic"],
   display: "swap",
 });
 
@@ -98,7 +113,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${inter.variable} ${jetbrainsMono.variable} antialiased bg-background text-foreground`}
+        className={`${inter.variable} ${interTight.variable} ${jetbrainsMono.variable} ${notoArabic.variable} font-sans antialiased bg-background text-foreground`}
       >
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_JSONLD) }} />
         {children}

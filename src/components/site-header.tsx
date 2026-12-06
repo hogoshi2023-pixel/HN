@@ -43,42 +43,43 @@ export function SiteHeader() {
       className={cn(
         "sticky top-0 z-50 w-full transition-all duration-300",
         scrolled
-          ? "bg-background/85 backdrop-blur-xl border-b border-border"
+          ? "bg-background/88 backdrop-blur-xl border-b border-border shadow-[0_14px_34px_-26px_oklch(0.24_0.02_215/0.45)]"
           : "bg-transparent border-b border-transparent"
       )}
     >
-      {/* Top utility bar */}
-      <div className="hidden md:block border-b border-border/60 dark bg-ink/40 text-muted-foreground">
+      {/* Top utility bar — 实底深石板色,保证小字对比度 */}
+      <div className="hidden md:block dark bg-ink text-muted-foreground border-b border-white/10">
         <div className="mx-auto flex h-9 max-w-7xl items-center justify-between px-6 text-[12px]">
-          <div className="flex items-center gap-4 font-mono tracking-wider">
+          <div className="flex items-center gap-4 whitespace-nowrap font-mono tracking-wider">
             <span className="text-brand">{t("topbar.based")}</span>
-            <span aria-hidden>·</span>
+            <span aria-hidden className="opacity-40">·</span>
             <span>ISO 9001:2015</span>
-            <span aria-hidden>·</span>
+            <span aria-hidden className="opacity-40">·</span>
             <span>CE</span>
-            <span aria-hidden>·</span>
+            <span aria-hidden className="opacity-40">·</span>
             <span>REACH</span>
-            <span aria-hidden>·</span>
+            <span aria-hidden className="opacity-40">·</span>
             <span>SGS</span>
           </div>
           <div className="flex items-center gap-5">
             <a
               href={`tel:${company.phone.replace(/\s/g, "")}`}
-              className="flex items-center gap-1.5 transition-colors hover:text-foreground"
+              className="flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-foreground"
             >
               <Phone className="size-3.5" /> {company.phone}
             </a>
+            {/* 1024–1279px 宽度下信息条会折行,WhatsApp 与邮箱只在 xl 以上显示(页脚均有) */}
             <a
               href={`https://wa.me/${company.whatsapp.replace(/\D/g, "")}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 transition-colors hover:text-foreground"
+              className="hidden items-center gap-1.5 whitespace-nowrap transition-colors hover:text-foreground xl:flex"
             >
               <MessageCircle className="size-3.5" /> {company.whatsapp}
             </a>
             <a
               href={`mailto:${company.email}`}
-              className="flex items-center gap-1.5 transition-colors hover:text-foreground"
+              className="hidden items-center gap-1.5 whitespace-nowrap transition-colors hover:text-foreground xl:flex"
             >
               <Mail className="size-3.5" /> {company.email}
             </a>
@@ -109,16 +110,16 @@ export function SiteHeader() {
         </button>
 
         {/* Desktop nav */}
-        <nav className="hidden lg:flex items-center gap-1">
+        <nav className="hidden lg:flex items-center gap-0.5">
           {NAV_IDS.map((item) => (
             <button
               key={item}
               onClick={() => go(item)}
               className={cn(
-                "relative px-3.5 py-2 text-[13.5px] font-medium transition-colors",
+                "relative rounded-full px-3.5 py-2 text-[13.5px] font-medium transition-colors",
                 page === item
                   ? "text-foreground"
-                  : "text-muted-foreground hover:text-foreground"
+                  : "text-muted-foreground hover:bg-accent/60 hover:text-foreground"
               )}
             >
               {t(`nav.${item}`)}

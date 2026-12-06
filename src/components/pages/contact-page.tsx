@@ -4,7 +4,7 @@ import * as React from "react";
 import { MessageCircle, Send, CheckCircle2, Clock, ShieldCheck, Factory, Copy } from "lucide-react";
 import { BrandButton } from "@/components/brand-button";
 import { ContactBadge } from "@/components/contact-badge";
-import { Section, SectionHeading, Eyebrow, Reveal } from "@/components/section";
+import { Section, SectionHeading, Eyebrow, Reveal, PageHeader } from "@/components/section";
 import { useT } from "@/lib/i18n";
 import { useToast } from "@/hooks/use-toast";
 import { company, products, exportRegions } from "@/lib/data";
@@ -105,34 +105,20 @@ export function ContactPage() {
   return (
     <>
       {/* Header */}
-      <section className="relative overflow-hidden border-b border-border bg-gradient-to-br from-brand-muted via-background to-secondary">
-        <div className="absolute inset-0 grid-bg text-steel opacity-[0.06]" />
-        <div className="pointer-events-none absolute -right-24 top-1/2 size-80 -translate-y-1/2 rounded-full bg-brand/8 blur-3xl" />
-        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand to-transparent" />
-        <div className="relative mx-auto max-w-7xl px-6 py-10 sm:py-12">
-          <Reveal>
-            <div className="flex items-center gap-3">
-              <span className="font-mono text-[11px] text-brand tracking-widest">{t("ctp.index")}</span>
-              <span className="h-px w-8 bg-brand/50" />
-              <Eyebrow>{t("ctp.eyebrow")}</Eyebrow>
-            </div>
-          </Reveal>
-          <Reveal delay={80}>
-            <h1 className="mt-3 text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-              {t("ctp.title1")}
-              <br />
-              <span className="text-brand">{t("ctp.title2")}</span>
-            </h1>
-          </Reveal>
-          <Reveal delay={160}>
-            <p className="mt-3.5 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">
-              {t("ctp.desc")}
-            </p>
-          </Reveal>
-        </div>
-      </section>
+      <PageHeader
+        index={t("ctp.index")}
+        eyebrow={t("ctp.eyebrow")}
+        title={
+          <>
+            {t("ctp.title1")}
+            <br />
+            <span className="text-brand">{t("ctp.title2")}</span>
+          </>
+        }
+        description={t("ctp.desc")}
+      />
 
-      <Section>
+      <Section className="!pt-8 lg:!pt-10">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
           {/* Contact info */}
           <div className="lg:col-span-5">

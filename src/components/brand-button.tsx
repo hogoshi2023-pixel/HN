@@ -7,22 +7,25 @@ import { cn } from "@/lib/utils";
 
 // Brand button — amber/orange industrial accent.
 const brandButtonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-semibold tracking-tight transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-[3px] focus-visible:ring-brand/40",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold tracking-tight transition-all duration-200 active:translate-y-px disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:ring-[3px] focus-visible:ring-brand/40",
   {
     variants: {
       variant: {
         brand:
-          "bg-brand text-brand-foreground hover:brightness-110 shadow-[0_8px_24px_-8px_var(--brand)]",
+          "bg-brand text-brand-foreground hover:brightness-110 shadow-[0_10px_28px_-10px_var(--brand)]",
         outline:
-          "border border-border bg-transparent text-foreground hover:bg-accent hover:text-accent-foreground",
+          "border border-border bg-card/60 text-foreground hover:border-brand/40 hover:bg-accent hover:text-accent-foreground",
+        /** 深色背景(页脚 CTA 等)上的描边按钮 —— 之前用 outline 会出现深字压深底 */
+        inverse:
+          "border border-white/25 bg-white/5 text-white hover:border-white/40 hover:bg-white/12",
         ghost: "text-foreground hover:bg-accent hover:text-accent-foreground",
         solid:
           "bg-foreground text-background hover:bg-foreground/90",
       },
       size: {
         default: "h-10 px-5 py-2 has-[>svg]:px-3",
-        sm: "h-9 rounded-md gap-1.5 px-4 has-[>svg]:px-3 text-[13px]",
-        lg: "h-12 rounded-md px-7 text-[15px] has-[>svg]:px-5",
+        sm: "h-9 rounded-lg gap-1.5 px-4 has-[>svg]:px-3 text-[13px]",
+        lg: "h-12 rounded-lg px-7 text-[15px] has-[>svg]:px-5",
         icon: "size-10",
       },
     },

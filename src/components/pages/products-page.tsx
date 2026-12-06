@@ -16,7 +16,7 @@ import {
   ChevronDown,
 } from "lucide-react";
 import { BrandButton } from "@/components/brand-button";
-import { Section, SectionHeading, Eyebrow, SpecRow, Reveal } from "@/components/section";
+import { Section, SectionHeading, Eyebrow, SpecRow, Reveal, PageHeader } from "@/components/section";
 import { withBasePath } from "@/lib/images";
 import { useNav } from "@/lib/nav-store";
 import { useT, type LStr } from "@/lib/i18n";
@@ -144,34 +144,21 @@ export function ProductsPage() {
   return (
     <>
       {/* Page header */}
-      <section className="relative overflow-hidden border-b border-border bg-gradient-to-br from-brand-muted via-background to-secondary">
-        <div className="absolute inset-0 grid-bg text-foreground/20 opacity-50" />
-        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand to-transparent" />
-        <div className="relative mx-auto max-w-7xl px-6 py-10 sm:py-12">
-          <Reveal>
-            <div className="flex items-center gap-3">
-              <span className="font-mono text-[11px] text-brand tracking-widest">{t("pp.index")}</span>
-              <span className="h-px w-8 bg-brand/50" />
-              <Eyebrow>{t("pp.eyebrow")}</Eyebrow>
-            </div>
-          </Reveal>
-          <Reveal delay={80}>
-            <h1 className="mt-3 text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-              {t("pp.title1")}
-              <br />
-              <span className="text-brand">{t("pp.title2")}</span>
-            </h1>
-          </Reveal>
-          <Reveal delay={160}>
-            <p className="mt-3.5 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">
-              {t("pp.desc")}
-            </p>
-          </Reveal>
-        </div>
-      </section>
+      <PageHeader
+        index={t("pp.index")}
+        eyebrow={t("pp.eyebrow")}
+        title={
+          <>
+            {t("pp.title1")}
+            <br />
+            <span className="text-brand">{t("pp.title2")}</span>
+          </>
+        }
+        description={t("pp.desc")}
+      />
 
       {/* Product selector tabs */}
-      <Section className="!py-10">
+      <Section className="!py-8 lg:!py-10">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
           {products.map((p, i) => {
             const PIcon = PRODUCT_ICONS[p.code] ?? Shield;
@@ -240,7 +227,7 @@ export function ProductsPage() {
                   </span>
                 </div>
                 <div className="absolute bottom-4 left-4 right-4">
-                  <div className="flex items-center gap-2 text-foreground">
+                  <div className="flex items-center gap-2 text-white">
                     <Icon className="size-5 text-brand" />
                     <span className="text-lg font-bold">{loc(product.title)}</span>
                   </div>
@@ -254,7 +241,10 @@ export function ProductsPage() {
                     key={cs.label.en}
                     className="rounded-lg border border-border bg-card p-3 text-center"
                   >
-                    <div className="font-mono text-[15px] font-bold text-brand">
+                    <div
+                      dir="auto"
+                      className="font-mono text-[15px] font-bold text-brand"
+                    >
                       {cs.value}
                     </div>
                     <div className="mt-0.5 text-[11px] leading-tight text-muted-foreground">
@@ -285,7 +275,7 @@ export function ProductsPage() {
               <span className="font-mono text-[11px] tracking-widest text-brand">
                 {product.code} {t("pp.specSheet")}
               </span>
-              <h2 className="mt-2 text-3xl font-bold tracking-tight text-foreground">
+              <h2 className="mt-2 text-2xl font-bold tracking-tight text-foreground sm:text-[1.75rem]">
                 {loc(product.title)}
               </h2>
               <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground">

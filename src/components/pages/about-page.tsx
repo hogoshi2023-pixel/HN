@@ -12,7 +12,7 @@ import {
   Truck,
 } from "lucide-react";
 import { BrandButton } from "@/components/brand-button";
-import { Section, SectionHeading, Eyebrow, Reveal } from "@/components/section";
+import { Section, SectionHeading, Eyebrow, Reveal, PageHeader } from "@/components/section";
 import { withBasePath } from "@/lib/images";
 import { useNav } from "@/lib/nav-store";
 import { useT } from "@/lib/i18n";
@@ -40,39 +40,24 @@ export function AboutPage() {
   return (
     <>
       {/* Header */}
-      <section className="relative overflow-hidden border-b border-border bg-gradient-to-br from-brand-muted via-background to-secondary">
-        <div className="absolute inset-0 grid-bg text-steel opacity-[0.06]" />
-        <div className="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full bg-brand/8 blur-3xl" />
-        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand to-transparent" />
-        <div className="relative mx-auto max-w-7xl px-6 py-10 sm:py-12">
-          <Reveal>
-            <div className="flex items-center gap-3">
-              <span className="font-mono text-[11px] text-brand tracking-widest">{t("ap.index")}</span>
-              <span className="h-px w-8 bg-brand/50" />
-              <Eyebrow>{t("ap.eyebrow")}</Eyebrow>
-            </div>
-          </Reveal>
-          <Reveal delay={80}>
-            <h1 className="mt-3 max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-              {t("ap.titlePre")}{" "}
-              <span className="text-brand">{t("ap.titleAccent")}</span>
-            </h1>
-          </Reveal>
-          <Reveal delay={160}>
-            <p className="mt-3.5 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">
-              {t("ap.desc")}
-            </p>
-          </Reveal>
-        </div>
-      </section>
+      <PageHeader
+        index={t("ap.index")}
+        eyebrow={t("ap.eyebrow")}
+        title={
+          <>
+            {t("ap.titlePre")} <span className="text-brand">{t("ap.titleAccent")}</span>
+          </>
+        }
+        description={t("ap.desc")}
+      />
 
       {/* Stats band */}
-      <Section className="!py-12">
+      <Section className="!py-8 lg:!py-10">
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
           {stats.map((s, i) => (
             <Reveal key={s.label.en} delay={i * 60}>
               <div className="rounded-xl border border-border bg-card p-6">
-                <div className="text-3xl font-bold tracking-tight text-brand sm:text-4xl">
+                <div className="text-2xl font-bold tracking-tight text-brand sm:text-3xl">
                   {s.value}
                 </div>
                 <div className="mt-2 text-[13px] text-foreground">{loc(s.label)}</div>
@@ -102,7 +87,7 @@ export function AboutPage() {
                   <div className="font-mono text-[10px] tracking-widest text-brand">
                     {t("footer.headquarters")}
                   </div>
-                  <div className="text-[13px] font-semibold text-foreground">
+                  <div className="text-[13px] font-semibold text-white">
                     Foshan, Guangdong
                   </div>
                 </div>
@@ -134,7 +119,7 @@ export function AboutPage() {
       {/* Capability pillars */}
       <Section className="border-t border-border bg-card/40">
         <SectionHeading eyebrow={t("ap.capEyebrow")} title={t("ap.capTitle")} />
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {capabilities.map((p, i) => {
             const Icon = CAP_ICONS[p.icon] ?? Factory;
             return (
@@ -206,7 +191,7 @@ export function AboutPage() {
           align="center"
           className="mx-auto"
         />
-        <div className="relative mt-12">
+        <div className="relative mt-10">
           <div className="absolute left-0 right-0 top-7 hidden h-px bg-border lg:block" />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {process.map((s, i) => (
@@ -272,7 +257,7 @@ export function AboutPage() {
           <div className="relative flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
             <div className="max-w-xl">
               <Eyebrow>{t("cta.partnerWithUs")}</Eyebrow>
-              <h3 className="mt-3 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+              <h3 className="mt-3 text-xl font-bold tracking-tight text-foreground sm:text-2xl">
                 {t("ap.ctaTitle")}
               </h3>
               <p className="mt-3 text-[14px] text-muted-foreground">

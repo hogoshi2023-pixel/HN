@@ -13,7 +13,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { BrandButton } from "@/components/brand-button";
-import { Section, SectionHeading, Eyebrow, Reveal } from "@/components/section";
+import { Section, SectionHeading, Eyebrow, Reveal, PageHeader } from "@/components/section";
 import { withBasePath } from "@/lib/images";
 import { useNav } from "@/lib/nav-store";
 import { useT } from "@/lib/i18n";
@@ -35,39 +35,25 @@ export function SolutionsPage() {
   return (
     <>
       {/* Header */}
-      <section className="relative overflow-hidden border-b border-border bg-gradient-to-br from-brand-muted via-background to-secondary">
-        <div className="absolute inset-0 grid-bg text-steel opacity-[0.06]" />
-        <div className="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full bg-brand/8 blur-3xl" />
-        <div className="relative mx-auto max-w-7xl px-6 py-10 sm:py-12">
-          <Reveal>
-            <div className="flex items-center gap-3">
-              <span className="font-mono text-[11px] text-brand tracking-widest">{t("sol.index")}</span>
-              <span className="h-px w-8 bg-brand/50" />
-              <Eyebrow>{t("sol.eyebrow")}</Eyebrow>
-            </div>
-          </Reveal>
-          <Reveal delay={80}>
-            <h1 className="mt-3 max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-              {t("sol.titlePre")}{" "}
-              <span className="text-brand">{t("sol.titleAccent")}</span>
-            </h1>
-          </Reveal>
-          <Reveal delay={160}>
-            <p className="mt-3.5 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">
-              {t("sol.desc")}
-            </p>
-          </Reveal>
-        </div>
-      </section>
+      <PageHeader
+        index={t("sol.index")}
+        eyebrow={t("sol.eyebrow")}
+        title={
+          <>
+            {t("sol.titlePre")} <span className="text-brand">{t("sol.titleAccent")}</span>
+          </>
+        }
+        description={t("sol.desc")}
+      />
 
       {/* Solutions grid */}
-      <Section>
+      <Section className="!pt-8 lg:!pt-10">
         <div className="grid gap-6 lg:grid-cols-2">
           {solutions.map((s, i) => {
             const Icon = ICONS[s.icon] ?? Factory;
             return (
               <Reveal key={s.code} delay={i * 70}>
-                <div className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-all hover:border-brand/40 hover:shadow-xl">
+                <div className="card-surface group relative flex h-full flex-col overflow-hidden">
                   {/* Image header */}
                   <div className="relative aspect-[16/9] overflow-hidden">
                         <Image
@@ -82,7 +68,7 @@ export function SolutionsPage() {
                       <span className="grid size-9 place-items-center rounded-md border border-brand/40 bg-ink/70 text-brand backdrop-blur">
                         <Icon className="size-5" />
                       </span>
-                      <span className="rounded-full bg-ink/70 px-2.5 py-0.5 font-mono text-[10px] tracking-widest text-foreground backdrop-blur">
+                      <span className="rounded-full bg-ink/70 px-2.5 py-0.5 font-mono text-[10px] tracking-widest text-white backdrop-blur">
                         {s.code}
                       </span>
                     </div>
@@ -132,7 +118,7 @@ export function SolutionsPage() {
           title={t("sol.appTitle")}
           description={t("sol.appDesc")}
         />
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {applications.map((a, i) => (
             <Reveal key={a.code} delay={i * 50}>
               <div className="group flex items-center gap-4 rounded-lg border border-border bg-background p-5 transition-all hover:border-brand/40">
@@ -161,11 +147,11 @@ export function SolutionsPage() {
           align="center"
           className="mx-auto"
         />
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {solutionsProcess.map((s, i) => (
             <Reveal key={s.no} delay={i * 70}>
               <div className="relative rounded-xl border border-border bg-card p-6">
-                <span className="font-mono text-3xl font-bold text-brand/25">
+                <span className="font-mono text-2xl font-bold text-brand/25">
                   {s.no}
                 </span>
                 <h3 className="mt-3 text-[15px] font-bold text-foreground">{loc(s.t)}</h3>
