@@ -42,6 +42,14 @@ check("home has HN monogram", "/images/logo-hn.png" in home)
 check("home has no maydos", "maydos" not in home.lower() and "美涂士" not in home)
 check("home has new og image", "/images/hero.jpg" in home)
 check("home has no hero video", "hero-coating.mp4" not in home)
+# GitHub Pages 挂在 /HN/ 子路径下：metadata 的图标路径不会被 Next 自动加 basePath，
+# 必须确认 <link> 里带 /HN/ 前缀，否则浏览器会打到域名根目录 404。
+check("icon links use /HN prefix",
+      'href="/HN/icon.png"' in home and 'href="/HN/favicon.ico"' in home
+      and 'href="/HN/apple-icon.png"' in home,
+      "icon.png=%s favicon=%s apple=%s" % (
+          "/HN/icon.png" in home, "/HN/favicon.ico" in home,
+          "/HN/apple-icon.png" in home))
 
 # ---- 2. colour card data ------------------------------------------------
 st, _h, body = get("/data/colour-cards/index.json")
