@@ -45,16 +45,6 @@ const PRODUCT_ICONS: Record<string, React.ElementType> = {
 export function HomePage() {
   const { navigate } = useNav();
   const { t, loc } = useT();
-  const heroVideoRef = React.useRef<HTMLVideoElement>(null);
-
-  // 系统开启"减少动态效果"时不自动播放,停留在封面图
-  React.useEffect(() => {
-    const v = heroVideoRef.current;
-    if (!v) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      v.pause();
-    }
-  }, []);
 
   return (
     <>
@@ -121,18 +111,14 @@ export function HomePage() {
               <Reveal delay={260}>
                 <div className="relative mx-auto max-w-xl lg:max-w-none">
                   <div className="relative aspect-[5/4] overflow-hidden rounded-2xl border border-border shadow-float">
-                    {/* 主视觉:6 秒涂装生产线循环视频,静态图作封面/兜底 */}
-                    <video
-                      ref={heroVideoRef}
-                      className="absolute inset-0 size-full object-cover"
-                      src={withBasePath("/videos/hero-coating.mp4")}
-                      poster={withBasePath("/images/hero.jpg")}
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      preload="metadata"
-                      aria-label={t("hero.eyebrow")}
+                    {/* 主视觉:宏源涂装方案现代工业园区航拍(静态图,原图 1672×941) */}
+                    <Image
+                      src={withBasePath("/images/hero-plant-aerial.jpg")}
+                      alt={t("hero.eyebrow")}
+                      fill
+                      priority
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className="object-cover object-[64%_50%]"
                     />
                     <div className="absolute inset-0 bg-gradient-to-tr from-ink/80 via-ink/20 to-transparent" />
                     <div className="absolute left-4 top-4 flex flex-wrap items-center gap-2">
@@ -145,8 +131,8 @@ export function HomePage() {
                     </div>
                   </div>
 
-                  {/* 悬浮规格卡:桌面端压在图片左下角,移动端回到文档流 */}
-                  <div className="relative z-10 mx-auto -mt-12 w-[92%] rounded-2xl border border-border bg-card/95 p-4 shadow-float backdrop-blur-md lg:absolute lg:-bottom-10 lg:start-5 lg:mx-0 lg:mt-0 lg:w-[340px]">
+                  {/* 悬浮规格卡:桌面端压在图片右下角(左下角留给厂区围墙上的 HONG NGUYEN 招牌),移动端回到文档流 */}
+                  <div className="relative z-10 mx-auto -mt-12 w-[92%] rounded-2xl border border-border bg-card/95 p-4 shadow-float backdrop-blur-md lg:absolute lg:-bottom-10 lg:end-5 lg:mx-0 lg:mt-0 lg:w-[340px]">
                     <div className="flex items-center justify-between border-b border-border/60 pb-2.5">
                       <div className="flex items-center gap-2">
                         <span className="size-2 rounded-full bg-brand animate-pulse" />

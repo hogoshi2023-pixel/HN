@@ -20,6 +20,10 @@ const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
+  // The floating "N / Insight" dev-tools badge is Next.js' own overlay —
+  // it is not part of the site and only exists in `next dev`. Turn it off so
+  // local previews look exactly like the built site.
+  devIndicators: false,
   reactStrictMode: false,
 };
 

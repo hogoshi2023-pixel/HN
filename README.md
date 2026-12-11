@@ -45,6 +45,45 @@ node scripts/build-data.mjs      # 重新生成 src/lib/data.ts
 - **语言深链**：SPA 支持 `?lang=xx` 覆盖 localStorage 语言（静态页 CTA 用它带语言跳转）
 - 注意：多路由静态页的界面文案在 `src/lib/ssr-i18n.ts`（独立于客户端 i18n.ts）
 
+## 品牌标识（HN monogram，2026-12-11）
+
+- 厂区围墙上的 **红 H + 藏蓝 N** 立体标识已抠成透明底 PNG：`public/images/logo-hn.png`（264×232，4× 放大供高清屏）。
+- 抠图脚本：`python scripts/build-logo-mark.py <源图> [输出]` —— 按行估算照片背景色，做 alpha 合成（`a = (obs−bg)·(mark−bg)/|mark−bg|²`）并反解颜色，边缘不带浅蓝底色。
+- 出现位置：页头（`site-header.tsx`）、页脚（`site-footer.tsx`，深色底垫白底牌，否则藏蓝 N 会糊掉）、静态语言页 `/[locale]/` 与型号页 `/[locale]/products/[model]/` 的页头标识。
+- 站点图标：`public/icon.png`（512）、`public/apple-icon.png`（180）、`public/favicon.ico`（16/32/48）；`layout.tsx` 的 `icons` 与 Organization JSON-LD 的 `logo` 都指向新图标。旧的 `favicon.svg` / `logo.svg`（后者是从未被引用的旧标识）已删除。
+
+## 色卡中心（Colour Cards，2026-12-06 新增）
+
+建筑墙面涂料（CAT-05）类目页内的色卡专区：15 个系列、1231 个色号（439 外墙仿石 + 792 室内质感）。
+**色卡不占顶部主导航**——只在「产品 → 建筑墙面涂料（CAT-05）」下面进入，CAT-05 页面内嵌的是**全量**色卡库（分类速览条 + 15 系列对照表 + 完整浏览器），不再是 12 张预览。
+`#/colours` 独立色卡页已删除（避免两处色卡库并存漂移），全站唯一入口是「产品 → 建筑墙面涂料（CAT-05）」，深链 `#/products/CAT-05`。
+通用纯色卡库（HN-Cxx，2000 个色号）已按产品要求整体移除——数据分片、分类入口、系列元数据与型号映射全部不再生成。
+
+- **数据分层**：
+  - `src/lib/colour-cards.ts` — **生成文件**，只放系列元数据（slug / 宏源系列名 / 描述 / 数量），由 `scripts/build-colour-cards.py` 产出。
+  - `public/data/colour-cards/<slug>.json` — 按系列分片的色卡数据（15 片 + index.json，合计 ~600 KB，含五语文案），前端按需 fetch，首屏包体不膨胀。
+  - `public/images/colour-cards/<slug>/<code>.jpg` — 1231 张纹理图，统一压到 512px / q80（31.4 MB）。
+  - `public/images/colour-cards-large/<slug>/<code>.{jpg,png}` — **原图字节直出**（1231 张，139.8 MB，保留原始扩展名：281 张是 PNG），点击色卡弹窗用；不重编码（重编码反而更大）。
+- **点击放大**：弹出**原图**（源站字节直出，未经二次编码），默认按**原始像素 1:1** 显示，右上角可切「适应窗口」；弹窗内标注原图分辨率。`←/→` 翻页、`Esc` 或点背景关闭。弹窗用 `createPortal` 挂到 `document.body`——色卡浏览器在 `.reveal` 里，它带 `transform`，会让 `position: fixed` 失效。
+  - ⚠️ 上游 `getPhotoByFilename` 端点忽略一切尺寸参数、也没有更高分辨率版本，现有文件即该系列的**最大可用分辨率**；部分系列原图本身偏小（`wash-stone` 128×97、`multi-tone` 150×139），要真正大图只能重拍或索取厂家高清图。
+- **系列命名与型号**：全部使用宏源自有体系（`HN-STxx` 外墙仿石 / `HN-TXxx` 室内质感），不含任何原厂品牌字样或型号。
+- **色卡分类 ↔ 宏源产品型号**（`src/lib/colour-card-models.ts`，手写，勿手改生成物）：
+  - `HN-ST` 外墙仿石质感 → `HN-AR-803`（仿石外墙系统）
+  - `HN-TX` 室内质感漆 → 无固定型号，**按项目选型**（定制工程质感漆）
+  - ⚠️ 只写有 TDS 依据的型号；新增对应关系前先确认该型号技术说明支持该饰面。
+- **界面呈现**：`ColourCardIndex`（分类速览条：两分类 + 型号芯片，页头可见）＋ `ColourCardSeriesTable`（15 系列 × 色号数 × 适用型号 对照表）＋ 系列头「适用型号」行；型号芯片深链到 `/{locale}/products/{型号小写}/` 静态页。
+- **五语**：系列名/描述、效果族、97 个石漆色名、色相与色调全部补齐 es/ar（生成器内维护）；界面文案 es/ar 内联在 `src/lib/i18n.ts`。
+- **重建**：
+
+```bash
+python scripts/build-colour-cards.py    # 从本地镜像重新生成色卡数据与图片
+python scripts/scan-vendor-traces.py    # 扫描原厂品牌残留，必须 0 hard trace
+```
+
+- **校验**：`python scripts/verify-colour-cards.py <url> <outdir>` 截图 + 破图/控制台统计；`python scripts/test-colour-cards-interactions.py` 分组切换 / 系列切换 / 搜索 / 加载更多 / CAT-05 预览回归；`python scripts/shoot-top-fold.py <url> <out.png> [wait] [w] [h]` 量测手机首屏可见内容。
+- **扫描器硬指标**（`scan-vendor-traces.py`，必须 0）：品牌词 / 原厂料号（`DZMYS·MYJS·MYBK·MYC·MYT·MYH·MYK·ZSA·CSA·MCS`）/ CDN 文件名 / 原厂专属系列名 / **颜料配方与包装重量**（`30#80g/kg`、`8# 2g/Kg`、`20KG`）/ **非中文字段里出现中文**。
+- ⚠️ 纹理卡按实拍图渲染；**屏幕色与实物涂装存在色差**，选型以色号 + A5 实物样板为准。
+
 ## 部署（GitHub Actions 构建 main → Pages）
 
 - 源码整树推到 main（替换全部旧文件，清除历史垃圾），push 触发 `.github/workflows/deploy.yml` 自动构建发布。需 Fine-grained PAT（仅本仓库，Contents: Read and write）：

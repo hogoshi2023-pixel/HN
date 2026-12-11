@@ -373,3 +373,11 @@
     animation: none !important;
   }
 }
+
+/* Next.js dev-tools overlay — the floating "N / 1 Insight" badge.
+   It only exists under `next dev` (never in a build) and is not part of the
+   site, so it is hidden to keep local previews identical to the shipped page.
+   Note: this also hides the dev-only runtime-error overlay. */
+nextjs-portal {
+  display: none !important;
+}

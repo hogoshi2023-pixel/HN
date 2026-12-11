@@ -39,7 +39,6 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
-next-env.d.ts
 local-*
 .claude
 .z-ai-config
@@ -58,6 +57,4 @@ server.log
 
 # Generated tooling (not part of website)
 /tool-results/
-/scripts/
-*.log
 

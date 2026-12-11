@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { products, tdsPdfs, company, type Product } from "@/lib/data";
 import { withBasePath } from "@/lib/images";
 import { SITE, LOCALE_LIST, P, S, LANG_NATIVE } from "@/lib/ssr-i18n";
@@ -99,7 +100,13 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
       <header className="border-b border-border">
         <div className="mx-auto flex max-w-4xl flex-wrap items-center gap-x-4 gap-y-2 px-6 py-4">
           <a href={withBasePath("/")} className="flex items-center gap-2 font-mono text-sm font-bold tracking-widest">
-            <span className="border border-brand px-1.5 py-0.5 text-brand">HN</span>
+            <Image
+              src={withBasePath("/images/logo-hn.png")}
+              alt="HONG NGUYEN"
+              width={264}
+              height={232}
+              className="h-7 w-auto"
+            />
             <span className="text-foreground">HONG NGUYEN</span>
           </a>
           <span className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">{S.tagline[locale]}</span>

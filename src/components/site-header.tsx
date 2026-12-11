@@ -1,11 +1,13 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import { Menu, X, Phone, Mail, ChevronRight, MessageCircle } from "lucide-react";
 import { BrandButton } from "@/components/brand-button";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { useNav, type PageId } from "@/lib/nav-store";
 import { useT } from "@/lib/i18n";
+import { withBasePath } from "@/lib/images";
 import { company } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
@@ -96,8 +98,15 @@ export function SiteHeader() {
           className="group flex items-center gap-3"
           aria-label="HONG NGUYEN home"
         >
-          <span className="grid size-10 place-items-center rounded-md bg-brand text-brand-foreground font-mono font-bold text-lg shadow-[0_6px_20px_-6px_var(--brand)] transition-transform group-hover:scale-105">
-            HN
+          <span className="grid size-10 place-items-center transition-transform group-hover:scale-105">
+            <Image
+              src={withBasePath("/images/logo-hn.png")}
+              alt=""
+              width={264}
+              height={232}
+              className="h-9 w-auto"
+              priority
+            />
           </span>
           <span className="hidden sm:flex flex-col leading-none">
             <span className="text-[15px] font-bold tracking-tight text-foreground">

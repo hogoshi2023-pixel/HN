@@ -69,6 +69,10 @@ const pending = [...contents.entries()].filter(([, v]) => !cache[v.hash]);
 console.log(`blobs needed: ${pending.length} (cache hit: ${contents.size - pending.length})`);
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// 并发可调：HN_DEPLOY_WORKERS / HN_DEPLOY_SLEEP（默认 2 / 400ms，保守防限流）
+const WORKERS = Math.max(1, Number(process.env.HN_DEPLOY_WORKERS || 2));
+const SLEEP_MS = Math.max(0, Number(process.env.HN_DEPLOY_SLEEP ?? 400));
+console.log(`upload workers: ${WORKERS}, sleep: ${SLEEP_MS}ms`);
 let done = 0, stop = false;
 const worker = async (wid) => {
   while (!stop) {
@@ -95,10 +99,10 @@ const worker = async (wid) => {
       }
     }
     if (++done % 50 === 0) { console.log(`blobs ${done}/${pending.length + done}`); saveCache(); cacheDirty = 0; }
-    await sleep(300 + wid * 100);
+    await sleep(SLEEP_MS + wid * 20);
   }
 };
-await Promise.all([worker(0), worker(1)]);
+await Promise.all(Array.from({ length: WORKERS }, (_, i) => worker(i)));
 saveCache();
 console.log(`blobs done (unique in cache): ${Object.keys(cache).length}`);
 
@@ -121,19 +125,19 @@ const commit = await api("/git/commits", {
   method: "POST",
   body: JSON.stringify({
     message: [
-      "Release: visual redesign + coating imagery + hero video",
+      "Release: colour library under CAT-05 + new plant imagery + HN monogram",
       "",
-      "- Design system refresh: copper/slate tokens with a darker brand tone for",
-      "  small text, Inter Tight display type, Noto Sans Arabic for RTL pages,",
-      "  unified PageHeader across all inner pages, tighter spacing scale",
-      "- Contrast fixes: dark-surface outline buttons, labels over images,",
-      "  top utility bar, mobile wrapping at 1024px",
-      "- RTL fix: dir=auto on numeric values (was scrambled by bidi in Arabic)",
-      "- Scroll reveal is now SSR-visible (no blank first paint) and respects",
-      "  prefers-reduced-motion",
-      "- New imagery: hero + 5 product category photos now show real coating",
-      "  work (spray/roller application, epoxy floor, school facade)",
-      "- New 6s muted-looping hero video: public/videos/hero-coating.mp4",
+      "- Colour cards now live only under Products > Architectural Wall Coatings",
+      "  (CAT-05): 15 series / 1231 coded swatches, full-resolution originals",
+      "  shown 1:1 in the lightbox; the standalone colour-card page is gone",
+      "- Removed the solid-colour library (HN-C) end to end: data shards,",
+      "  series metadata, UI and model mapping",
+      "- Homepage hero is now a still of the production park (was a looping",
+      "  video); social share card re-cut from the same photo",
+      "- New HN monogram (red H + navy N) across header, footer and the static",
+      "  locale pages, plus new favicon/apple icons",
+      "- Scroll-reveal trigger switched to visibility (tall blocks used to",
+      "  stay invisible on phones)",
     ].join("\n"),
     tree: treeSha,
     parents: [parentSha],

@@ -226,7 +226,10 @@ export function Reveal({
           }
         }
       },
-      { rootMargin: "0px 0px -6% 0px", threshold: 0.06 }
+      // threshold 必须用 0(纯可见性):阈值按"元素面积比例"计算,
+      // 色卡库这类超万 px 的长区块在手机视口里可见比例永远达不到 0.06,
+      // 结果整段永久停在 opacity:0(手机上是一片空白)。-6% 的下边距保留"进入视口再淡入"的手感。
+      { rootMargin: "0px 0px -6% 0px", threshold: 0 }
     );
     io.observe(el);
     return () => io.disconnect();

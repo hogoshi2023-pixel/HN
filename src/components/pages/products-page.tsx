@@ -10,13 +10,15 @@ import {
   Layers,
   Building2,
   Palette,
+  PackageCheck,
   FlaskConical,
   Check,
   Download,
   ChevronDown,
 } from "lucide-react";
 import { BrandButton } from "@/components/brand-button";
-import { Section, SectionHeading, Eyebrow, SpecRow, Reveal, PageHeader } from "@/components/section";
+import { ColourCardBrowser, ColourCardIndex, ColourCardSeriesTable } from "@/components/colour-cards";
+import { Section, SectionHeading, SpecRow, Reveal, PageHeader } from "@/components/section";
 import { withBasePath } from "@/lib/images";
 import { useNav } from "@/lib/nav-store";
 import { useT, type LStr } from "@/lib/i18n";
@@ -207,7 +209,7 @@ export function ProductsPage() {
       </Section>
 
       {/* Active product detail */}
-      <Section className="!pt-0">
+      <Section className="!pt-0" id={product.code}>
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
           {/* Image + category stats + features */}
           <div className="lg:col-span-7">
@@ -332,11 +334,91 @@ export function ProductsPage() {
                 <BrandButton variant="outline" onClick={() => navigate("contact")}>
                   <Download className="size-4" /> {t("cta.getTds")}
                 </BrandButton>
+                {product.code === "CAT-05" && (
+                  <BrandButton
+                    variant="outline"
+                    onClick={() => {
+                      const el = document.getElementById("cat05-colours");
+                      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+                    }}
+                  >
+                    <Palette className="size-4" /> {t("pc.colourJump")}
+                  </BrandButton>
+                )}
               </div>
             </Reveal>
           </div>
         </div>
       </Section>
+
+      {/* Colour cards live inside the architectural wall coatings category
+          (CAT-05) — this is their only home, the full library. */}
+      {product.code === "CAT-05" && (
+        <>
+          <Section className="!pt-0">
+            <Reveal key="cat05-colours">
+              <div id="cat05-colours" className="rounded-xl border border-border bg-card/40 p-5 sm:p-7">
+                <SectionHeading
+                  eyebrow={t("pc.colourEyebrow")}
+                  title={t("pc.colourTitle")}
+                  description={t("pc.colourDesc")}
+                />
+                <ColourCardIndex className="mt-7" />
+                <div className="mt-7">
+                  <ColourCardBrowser />
+                </div>
+                <ColourCardSeriesTable className="mt-8 border-t border-border/60 pt-6" />
+              </div>
+            </Reveal>
+          </Section>
+
+          {/* Sample request band + how the codes work */}
+          <Section className="border-t border-border bg-card/40">
+            <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+              <div className="lg:col-span-7">
+                <SectionHeading
+                  eyebrow={t("cc.sampleEyebrow")}
+                  title={t("cc.sampleTitle")}
+                />
+                <p className="mt-4 max-w-xl text-[14.5px] leading-relaxed text-muted-foreground">
+                  {t("cc.sampleDesc")}
+                </p>
+                <p className="mt-3 max-w-xl text-[12.5px] leading-relaxed text-muted-foreground/80">
+                  {t("cc.sourceNote")}
+                </p>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <BrandButton onClick={() => navigate("contact")}>
+                    {t("cta.requestQuote")} <ArrowRight className="size-4" />
+                  </BrandButton>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5">
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="rounded-xl border border-border bg-background p-5">
+                    <Palette className="size-5 text-brand" />
+                    <div className="mt-3 text-[13px] font-semibold text-foreground">
+                      {t("cc.code")}
+                    </div>
+                    <div className="mt-1 text-[12px] leading-relaxed text-muted-foreground">
+                      {t("cc.codeDesc")}
+                    </div>
+                  </div>
+                  <div className="rounded-xl border border-border bg-background p-5">
+                    <PackageCheck className="size-5 text-brand" />
+                    <div className="mt-3 text-[13px] font-semibold text-foreground">
+                      {t("cc.name")}
+                    </div>
+                    <div className="mt-1 text-[12px] leading-relaxed text-muted-foreground">
+                      {t("cc.nameDesc")}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </Section>
+        </>
+      )}
 
       {/* All-products quick nav */}
       <Section className="border-t border-border bg-card/40">

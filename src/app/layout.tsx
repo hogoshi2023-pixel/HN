@@ -47,7 +47,11 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "HONG NGUYEN Co., Ltd." }],
   icons: {
-    icon: "/favicon.svg",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.png", type: "image/png", sizes: "512x512" },
+    ],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180" }],
   },
   alternates: {
     canonical: "https://hogoshi2023-pixel.github.io/HN/",
@@ -78,7 +82,7 @@ const ORG_JSONLD = {
       "@id": "https://hogoshi2023-pixel.github.io/HN/#org",
       name: "HONG NGUYEN Industrial Coatings",
       url: "https://hogoshi2023-pixel.github.io/HN/",
-      logo: "https://hogoshi2023-pixel.github.io/HN/favicon.svg",
+      logo: "https://hogoshi2023-pixel.github.io/HN/icon.png",
       description:
         "Chinese exporter of industrial coating systems — anti-corrosion, high-temperature, epoxy floor and architectural paints sourced from ISO 9001 certified plants.",
       address: {

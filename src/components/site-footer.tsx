@@ -1,19 +1,21 @@
 "use client";
 
+import Image from "next/image";
 import { MessageCircle, Globe, ChevronRight } from "lucide-react";
 import { company, exportRegions } from "@/lib/data";
 import { useNav, type PageId } from "@/lib/nav-store";
 import { useT } from "@/lib/i18n";
+import { withBasePath } from "@/lib/images";
 import { BrandButton } from "@/components/brand-button";
 import { ContactBadge } from "@/components/contact-badge";
 
-const PRODUCT_LINKS: { labelKey: string; target: string }[] = [
-  { labelKey: "p:cat-01", target: "CAT-01" },
-  { labelKey: "p:cat-02", target: "CAT-02" },
-  { labelKey: "p:cat-03", target: "CAT-03" },
-  { labelKey: "p:cat-04", target: "CAT-04" },
-  { labelKey: "p:cat-05", target: "CAT-05" },
-  { labelKey: "p:cat-06", target: "CAT-06" },
+const PRODUCT_LINKS: { labelKey: string; target?: string; page?: PageId }[] = [
+  { labelKey: "CAT-01", target: "CAT-01" },
+  { labelKey: "CAT-02", target: "CAT-02" },
+  { labelKey: "CAT-03", target: "CAT-03" },
+  { labelKey: "CAT-04", target: "CAT-04" },
+  { labelKey: "CAT-05", target: "CAT-05" },
+  { labelKey: "CAT-06", target: "CAT-06" },
 ];
 
 const COMPANY_LINKS: { labelKey: string; page: PageId }[] = [
@@ -93,8 +95,15 @@ export function SiteFooter() {
         {/* Brand */}
         <div className="lg:col-span-4">
           <div className="flex items-center gap-3">
-            <span className="grid size-10 place-items-center rounded-md font-mono font-bold text-lg" style={{ background: "var(--footer-accent)", color: "var(--footer-bg)" }}>
-              HN
+            {/* 深色底上藏蓝 N 会糊掉,给标识垫一块白底牌 */}
+            <span className="grid size-11 place-items-center rounded-md bg-white/95 p-1 shadow-[0_6px_18px_-10px_rgba(0,0,0,0.7)]">
+              <Image
+                src={withBasePath("/images/logo-hn.png")}
+                alt=""
+                width={264}
+                height={232}
+                className="h-full w-auto"
+              />
             </span>
             <div className="leading-none">
               <div className="text-[15px] font-bold tracking-tight text-white">
@@ -144,12 +153,14 @@ export function SiteFooter() {
           <h4 className="eyebrow text-[11px]" style={{ color: "var(--footer-accent)" }}>{t("footer.products")}</h4>
           <ul className="mt-4 space-y-2.5 text-sm">
             {PRODUCT_LINKS.map((l) => (
-              <li key={l.target}>
+              <li key={l.labelKey}>
                 <button
-                  onClick={() => navigate("products", l.target)}
+                  onClick={() =>
+                    l.page ? navigate(l.page) : navigate("products", l.target)
+                  }
                   className="text-left transition-colors hover:text-white"
                 >
-                  {productLabels[l.target]}
+                  {productLabels[l.labelKey]}
                 </button>
               </li>
             ))}
