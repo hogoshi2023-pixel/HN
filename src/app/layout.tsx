@@ -30,6 +30,11 @@ const notoArabic = Noto_Sans_Arabic({
   display: "swap",
 });
 
+/** 静态导出到 GitHub Pages 子路径 /HN/ 时，metadata 里的图标路径不会被 Next
+ *  自动加 basePath（只有 <img>/<script> 资源会），所以这里手动补前缀，
+ *  否则浏览器会去域名根目录找 /favicon.ico 而 404。本地 dev 没有该变量 → 前缀为空。 */
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://hogoshi2023-pixel.github.io/HN"),
   title: "HONG NGUYEN Industrial Coatings — Coating Systems Exporter from Foshan, China",
@@ -48,10 +53,10 @@ export const metadata: Metadata = {
   authors: [{ name: "HONG NGUYEN Co., Ltd." }],
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/icon.png", type: "image/png", sizes: "512x512" },
+      { url: `${BASE_PATH}/favicon.ico`, sizes: "any" },
+      { url: `${BASE_PATH}/icon.png`, type: "image/png", sizes: "512x512" },
     ],
-    apple: [{ url: "/apple-icon.png", sizes: "180x180" }],
+    apple: [{ url: `${BASE_PATH}/apple-icon.png`, sizes: "180x180" }],
   },
   alternates: {
     canonical: "https://hogoshi2023-pixel.github.io/HN/",
